@@ -105,8 +105,10 @@ def organize(folder, dry_run=False):
     summary = {}   # keeps count of how many files go in each folder
     moves = []     # remembers every move so we can undo it later
 
-    # Look at every item in the folder, in alphabetical order.
-    for item in sorted(folder.iterdir()):
+    # Look at every item in the folder, in alphabetical order. Sorting by the
+    # lowercase name means capital letters don't change the order, so the
+    # output is the same on Windows, Mac and Linux (like online IDEs).
+    for item in sorted(folder.iterdir(), key=lambda p: p.name.lower()):
 
         # Skip folders. We only move files.
         if item.is_dir():
@@ -280,7 +282,7 @@ def ask_for_choice():
 # -----------------------------------------------------------------------------
 # FUNCTION: interactive
 # Menu mode. This runs when the program is started with no extra options,
-# like when you press Run on Replit.
+# like when you press Run in an online IDE.
 # -----------------------------------------------------------------------------
 def interactive():
     print("=== File Organizer ===")

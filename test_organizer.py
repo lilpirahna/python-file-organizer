@@ -81,6 +81,17 @@ class TestOrganize(unittest.TestCase):
         self.assertEqual((self.folder / "Images" / "photo.jpg").read_text(), "old photo")
         self.assertEqual((self.folder / "Images" / "photo (1).jpg").read_text(), "new photo")
 
+    def test_order_ignores_capital_letters(self):
+        # Linux puts "IMG..." before "history..." unless we ignore capitals
+        make_files(self.folder, ["IMG_2041.JPG", "history essay.docx", "apple.txt"])
+        with mock.patch("builtins.print") as fake_print:
+            organizer.organize(self.folder, dry_run=True)
+        printed = [call.args[0] for call in fake_print.call_args_list]
+        self.assertEqual(
+            [line.split(" -> ")[0] for line in printed],
+            ["[dry run] apple.txt", "[dry run] history essay.docx", "[dry run] IMG_2041.JPG"],
+        )
+
     def test_running_twice_is_safe(self):
         make_files(self.folder, ["a.jpg", "b.pdf"])
         organizer.organize(self.folder)
