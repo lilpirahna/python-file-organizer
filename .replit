@@ -1,4 +1,0 @@
-run = "python3 organizer.py"
-entrypoint = "organizer.py"
-modules = ["python-3.12"]
-
