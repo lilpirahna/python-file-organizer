@@ -142,6 +142,23 @@ Then I ran it for real, checked every file was in the right folder, and ran `--u
 
 ---
 
+## Entry 7: making it work online (and bug 5)
+
+My class wants a share link to the program in an online IDE. The problem is my program only worked if you typed the folder after the program name, like `python organizer.py Downloads`. Online IDEs just have a Run button, so it would've crashed right away.
+
+So I added a menu. Now when you run it with nothing extra, it asks which folder to use (or you can press Enter for a practice folder with 7 fake files), and then you pick 1 preview, 2 organize, 3 undo, 4 quit. If you type something dumb like "7" or a folder that doesn't exist, it just asks again. I wrote 3 more tests that pretend to be a user typing wrong answers.
+
+I tried Replit first, but the free plan doesn't let you make projects anymore, so I used OnlineGDB instead. It's free and Sophia's own example uses it.
+
+Then I found **bug 5**. On OnlineGDB the preview listed `IMG_2041.JPG` before `history essay.docx`, but on my laptop it was the other way around. I thought I messed up copying the code, but it was exactly the same. Turns out OnlineGDB runs on Linux, and Linux sorts capital letters first, while Windows doesn't care about capitals. Fix: sort by the lowercase name. Added a test for it too. Now it's 16 tests, all passing.
+
+```
+Ran 16 tests in 0.056s
+OK
+```
+
+---
+
 ## Stuff that still isn't perfect (being honest)
 
 - **Undo only remembers the last run.** If you run it twice with new files each time, undo only puts back the second batch. Fixing this would mean keeping a history instead of one log.

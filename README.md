@@ -28,7 +28,9 @@ Downloads/
 
 ## How to use it
 
-You need Python 3 installed. Nothing else, it only uses stuff that comes with Python.
+**Try it online (no install):** https://onlinegdb.com/3w0i88fP3Y (press Run, then press Enter to use the practice folder)
+
+To run it on your own computer, you need Python 3 installed. Nothing else, it only uses stuff that comes with Python.
 
 Easiest way: just run it and answer the questions (press Enter to try it on a practice folder first):
 ```
@@ -55,7 +57,7 @@ python organizer.py "C:\Users\you\Downloads" --undo
 ```
 python -m unittest -v
 ```
-There are 15 tests (including ones that pretend to type wrong answers into the menu). They all use fake temporary folders so none of your real files get touched.
+There are 16 tests (including ones that pretend to type wrong answers into the menu). They all use fake temporary folders so none of your real files get touched.
 
 ## How I made it (the SDLC part)
 
@@ -64,8 +66,8 @@ There are 15 tests (including ones that pretend to type wrong answers into the m
 | 1. Planning | Figured out the problem, what it needs to do, and what could go wrong | [docs/1_planning.md](docs/1_planning.md) |
 | 2. Design | Wrote pseudocode and a flowchart before any code | [docs/2_pseudocode.md](docs/2_pseudocode.md) |
 | 3. Development | Wrote the program | [organizer.py](organizer.py) |
-| 4. Testing | Wrote tests, 4 bugs showed up | [test_organizer.py](test_organizer.py) |
-| 5. Debugging | Fixed all 4 bugs and wrote down how | [docs/3_dev_journal.md](docs/3_dev_journal.md) |
+| 4. Testing | Wrote 16 tests, 5 bugs showed up along the way | [test_organizer.py](test_organizer.py) |
+| 5. Debugging | Fixed all 5 bugs and wrote down how | [docs/3_dev_journal.md](docs/3_dev_journal.md) |
 | 6. Maintenance | Stuff to improve later (see below) | |
 
 You can also look at the commit history to see the "before" and "after" versions of the code.
@@ -76,6 +78,7 @@ You can also look at the commit history to see the "before" and "after" versions
 2. Capital letter extensions like `.JPG` went to Other.
 3. It moved **its own log file** into the Code folder, which broke undo.
 4. Undo could also overwrite files.
+5. Files came out in a different order on Linux (OnlineGDB) than on Windows.
 
 All fixed. Full story in the [dev journal](docs/3_dev_journal.md).
 
