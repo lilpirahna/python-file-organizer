@@ -1,4 +1,4 @@
-﻿# File Organizer ðŸ—‚ï¸
+﻿# File Organizer
 
 A little Python program that cleans up a messy folder (like Downloads) by sorting files into folders: Images, Documents, Audio, Video, Archives, Code, Programs, and Other.
 
@@ -31,8 +31,10 @@ Downloads/
 You need Python 3 installed. Nothing else, it only uses stuff that comes with Python.
 
 Easiest way: just run it and answer the questions (press Enter to try it on a practice folder first):
-```n python organizer.py
-```n
+```
+python organizer.py
+```
+
 Or type the folder right away. See what it *would* do first (doesn't move anything):
 ```
 python organizer.py "C:\Users\you\Downloads" --dry-run
