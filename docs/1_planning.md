@@ -2,35 +2,37 @@
 
 ## The problem
 
-My Downloads folder is honestly a mess. It has PDFs from school, screenshots, random zip files, music, and installers all mixed together. Every time I need something I have to scroll forever or use search. I could sort it by hand, but it takes a long time and it just gets messy again a week later.
+My Downloads folder is a disaster. School PDFs, screenshots, random zip files, music, installers, all just thrown in one place. Every time I need something I'm scrolling forever.
 
-Because of this, I decided to write a Python program that sorts a folder automatically. This is a pretty good example of why learning basic automation is useful. A task that takes me 15-20 minutes by hand can be done in about a second, and I can run it again whenever I want.
+I could clean it by hand, but that takes like 15-20 minutes and it's messy again a week later. So I'm making Python do it for me.
 
-## Who is it for
+That's kind of the whole point of learning automation. If a computer can do a boring task in 1 second, why am I doing it in 15 minutes? And I can run it again whenever.
 
-Mainly me, but really anyone with a cluttered Downloads or Desktop folder. It should be easy enough to run from the command line without knowing much about Python.
+## Who's it for
 
-## Requirements
+Me, mostly. But anyone with a messy Downloads or Desktop could use it. You shouldn't need to know Python to run it.
 
-What the program **must** do:
+## What it has to do
 
-1. Take a folder path from the user.
-2. Look at every file in that folder (not subfolders).
-3. Decide a category for each file based on its extension (for example `.jpg` goes to Images, `.pdf` goes to Documents).
-4. Create the category folders if they don't exist yet.
-5. Move each file into its category folder.
-6. Print a summary of how many files went where.
+**Must have:**
 
-What it **should** do (nice to have):
+1. Ask for a folder.
+2. Look at every file in it (not the subfolders).
+3. Figure out what kind of file it is from the ending, like `.jpg` = picture, `.pdf` = document.
+4. Make the folders (Images, Documents, etc.) if they don't exist yet.
+5. Move each file into the right folder.
+6. Tell you how many files went where.
 
-7. A "dry run" mode that only shows what *would* happen, without moving anything. I think this is important because moving files around is kind of scary if you get it wrong.
+**Nice to have:**
+
+7. A "dry run" that just shows you what it *would* do without actually moving anything. Moving files around is kind of scary if you mess up, so I want a way to check first.
 8. Never overwrite a file that's already there.
-9. Keep a log of every move so the user can undo it.
-10. An undo option that puts everything back.
+9. Keep a record of what it moved.
+10. An undo button that puts everything back.
 
-## Categories
+## The folders
 
-| Folder    | Extensions                                              |
+| Folder    | File endings                                            |
 |-----------|---------------------------------------------------------|
 | Images    | .jpg .jpeg .png .gif .bmp .webp .heic .svg             |
 | Documents | .pdf .doc .docx .txt .ppt .pptx .xls .xlsx .csv .odt    |
@@ -39,25 +41,25 @@ What it **should** do (nice to have):
 | Archives  | .zip .rar .7z .tar .gz                                  |
 | Code      | .py .js .html .css .java .cpp .c .json                  |
 | Programs  | .exe .msi                                               |
-| Other     | anything else, including files with no extension        |
+| Other     | everything else, plus files with no ending at all       |
 
-## Tools I'm using
+## What I'm using
 
-- **Python 3.13** with only the standard library (`os`, `shutil`, `pathlib`, `argparse`, `json`). No installs needed, which makes it easier for someone else to run.
-- **unittest** for testing, since it comes with Python.
-- **Git and GitHub** to save versions and share the project.
+- **Python 3.13**, only the built-in stuff (`pathlib`, `shutil`, `argparse`, `json`). So nobody has to install anything extra.
+- **unittest** for tests. Also built in.
+- **Git and GitHub** to save versions and share it.
 
-## Risks I thought about
+## What could go wrong
 
-- **Losing files.** If two files have the same name, one could overwrite the other. That's the worst thing that could happen, so it needs to be tested.
-- **Moving the wrong things.** The program shouldn't touch subfolders or hidden system files.
-- **Wrong folder.** If someone types the wrong path, the program should stop with a clear message instead of crashing.
+- **Deleting someone's files.** If two files have the same name, one might replace the other. That's the worst possible thing, so I definitely need to test it.
+- **Moving stuff it shouldn't.** It should leave subfolders and hidden files alone.
+- **Typing the wrong folder.** It should just say "that folder doesn't exist" instead of crashing.
 
-## Plan for the lifecycle
+## The plan
 
 1. Planning (this file)
 2. Design: write pseudocode before any real code ([2_pseudocode.md](2_pseudocode.md))
 3. Development: write `organizer.py`
 4. Testing: write `test_organizer.py` and run it
-5. Debugging: fix whatever the tests find and write it down ([3_testing_and_debugging.md](3_testing_and_debugging.md))
-6. Maintenance: ideas for later in the README
+5. Debugging: fix whatever breaks and write it down ([3_dev_journal.md](3_dev_journal.md))
+6. Maintenance: ideas for later go in the README

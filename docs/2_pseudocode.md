@@ -1,6 +1,6 @@
-# Step 2: Design (Pseudocode)
+﻿# Step 2: Design (Pseudocode)
 
-Before writing any Python, I wrote out the logic in plain pseudocode. This helped me figure out what functions I needed and what order things happen in. I wrote this first version before coding, then added a couple of notes (marked **added later**) after testing showed I missed some things.
+Before writing any actual Python, I wrote out the steps in plain English-ish code. It's way easier to figure out the logic this way, because you're not worrying about typos or syntax yet. I wrote this before coding. The lines marked **added later** are things I had to add after testing showed I missed them (more about that in the [dev journal](3_dev_journal.md)).
 
 ## Main program
 
@@ -89,6 +89,8 @@ FUNCTION undo_moves(folder)
         STOP
     READ list of moves from log file
     FOR each move IN moves (in reverse order)
+        IF the old place is taken now THEN        <- added later (bug 4)
+            old place = make_unique_name(old place)
         IF the file is still at the new place THEN
             move it back to the old place
     DELETE the log file
@@ -96,7 +98,7 @@ FUNCTION undo_moves(folder)
 END FUNCTION
 ```
 
-## Flowchart (simple version)
+## Flowchart (the quick version)
 
 ```
  [Start] -> [Get folder] -> <Folder exists?> --no--> [Print error] -> [End]
