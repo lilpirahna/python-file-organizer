@@ -1,4 +1,4 @@
-# File Organizer 🗂️
+﻿# File Organizer ðŸ—‚ï¸
 
 A little Python program that cleans up a messy folder (like Downloads) by sorting files into folders: Images, Documents, Audio, Video, Archives, Code, Programs, and Other.
 
@@ -30,7 +30,10 @@ Downloads/
 
 You need Python 3 installed. Nothing else, it only uses stuff that comes with Python.
 
-See what it *would* do first (doesn't move anything):
+Easiest way: just run it and answer the questions (press Enter to try it on a practice folder first):
+```n python organizer.py
+```n
+Or type the folder right away. See what it *would* do first (doesn't move anything):
 ```
 python organizer.py "C:\Users\you\Downloads" --dry-run
 ```
@@ -50,7 +53,7 @@ python organizer.py "C:\Users\you\Downloads" --undo
 ```
 python -m unittest -v
 ```
-There are 12 tests. They all use fake temporary folders so none of your real files get touched.
+There are 15 tests (including ones that pretend to type wrong answers into the menu). They all use fake temporary folders so none of your real files get touched.
 
 ## How I made it (the SDLC part)
 
@@ -59,7 +62,7 @@ There are 12 tests. They all use fake temporary folders so none of your real fil
 | 1. Planning | Figured out the problem, what it needs to do, and what could go wrong | [docs/1_planning.md](docs/1_planning.md) |
 | 2. Design | Wrote pseudocode and a flowchart before any code | [docs/2_pseudocode.md](docs/2_pseudocode.md) |
 | 3. Development | Wrote the program | [organizer.py](organizer.py) |
-| 4. Testing | Wrote 12 tests, 4 failed at first | [test_organizer.py](test_organizer.py) |
+| 4. Testing | Wrote tests, 4 bugs showed up | [test_organizer.py](test_organizer.py) |
 | 5. Debugging | Fixed all 4 bugs and wrote down how | [docs/3_dev_journal.md](docs/3_dev_journal.md) |
 | 6. Maintenance | Stuff to improve later (see below) | |
 

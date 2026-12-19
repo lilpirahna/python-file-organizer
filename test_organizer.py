@@ -3,6 +3,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import organizer
 
@@ -128,6 +129,33 @@ class TestUndo(unittest.TestCase):
 class TestCommandLine(unittest.TestCase):
     def test_bad_folder_returns_error(self):
         self.assertEqual(organizer.main(["this/folder/does/not/exist"]), 1)
+
+
+class TestUserInput(unittest.TestCase):
+    """Pretend to be a user typing answers, including wrong ones."""
+
+    def test_menu_rejects_bad_choices(self):
+        # user types "5", then "hi", then nothing, then finally "2"
+        with mock.patch("builtins.input", side_effect=["5", "hi", "", "2"]), \
+             mock.patch("builtins.print"):
+            self.assertEqual(organizer.ask_for_choice(), "2")
+
+    def test_folder_prompt_rejects_fake_folder(self):
+        with tempfile.TemporaryDirectory() as real:
+            with mock.patch("builtins.input", side_effect=["not/a/real/folder", real]), \
+                 mock.patch("builtins.print"):
+                self.assertEqual(organizer.ask_for_folder(), Path(real))
+
+    def test_full_menu_run_with_practice_folder(self):
+        with tempfile.TemporaryDirectory() as temp:
+            demo = Path(temp) / "demo"
+            # Enter = practice folder, 2 = organize, 4 = quit
+            with mock.patch.object(organizer, "DEMO_FOLDER", demo), \
+                 mock.patch("builtins.input", side_effect=["", "2", "4"]), \
+                 mock.patch("builtins.print"):
+                self.assertEqual(organizer.main([]), 0)
+            self.assertTrue((demo / "Images" / "IMG_2041.JPG").exists())
+            self.assertTrue((demo / "Other" / "weird_file").exists())
 
 
 if __name__ == "__main__":
