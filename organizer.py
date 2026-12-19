@@ -32,11 +32,23 @@ LOG_NAME = "organizer_log.json"
 
 def get_category(file_name):
     """Return the folder name a file belongs in, based on its extension."""
-    extension = Path(file_name).suffix
+    # .lower() so that IMG_1234.JPG counts the same as photo.jpg (bug 2)
+    extension = Path(file_name).suffix.lower()
     for category, extensions in CATEGORIES.items():
         if extension in extensions:
             return category
     return OTHER
+
+
+def make_unique_name(path):
+    """If path already exists, return 'name (1).ext', 'name (2).ext', etc. (bug 1)"""
+    path = Path(path)
+    number = 1
+    new_path = path
+    while new_path.exists():
+        new_path = path.with_name(f"{path.stem} ({number}){path.suffix}")
+        number += 1
+    return new_path
 
 
 def organize(folder, dry_run=False):
@@ -53,12 +65,15 @@ def organize(folder, dry_run=False):
             continue
         if item.name.startswith("."):
             continue
+        if item.name == LOG_NAME:
+            # don't move our own log file into Code/ (bug 3)
+            continue
 
         category = get_category(item.name)
-        destination = folder / category / item.name
+        destination = make_unique_name(folder / category / item.name)
 
         if dry_run:
-            print(f"[dry run] {item.name} -> {category}/")
+            print(f"[dry run] {item.name} -> {category}/{destination.name}")
         else:
             destination.parent.mkdir(exist_ok=True)
             shutil.move(str(item), str(destination))
@@ -85,7 +100,8 @@ def undo_moves(folder):
     restored = 0
     for move in reversed(moves):
         new_place = Path(move["to"])
-        old_place = Path(move["from"])
+        # if a new file with the same name showed up since, don't overwrite it (bug 4)
+        old_place = make_unique_name(move["from"])
         if new_place.exists():
             shutil.move(str(new_place), str(old_place))
             restored += 1

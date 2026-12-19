@@ -110,6 +110,17 @@ class TestUndo(unittest.TestCase):
         self.assertFalse((self.folder / "Images").exists())
         self.assertFalse((self.folder / organizer.LOG_NAME).exists())
 
+    def test_undo_does_not_overwrite_new_file(self):
+        # organize, then a NEW a.jpg shows up before the user hits undo
+        make_files(self.folder, ["a.jpg"], text="first")
+        organizer.organize(self.folder)
+        (self.folder / "a.jpg").write_text("second")
+
+        organizer.undo_moves(self.folder)
+
+        self.assertEqual((self.folder / "a.jpg").read_text(), "second")
+        self.assertEqual((self.folder / "a (1).jpg").read_text(), "first")
+
     def test_undo_with_nothing_to_undo(self):
         self.assertEqual(organizer.undo_moves(self.folder), 0)
 
